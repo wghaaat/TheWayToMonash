@@ -1,0 +1,131 @@
+[gd_scene load_steps=8 format=3 uid="uid://bc375m7le21rw"]
+
+[ext_resource type="Script" uid="uid://dv6uc07yjetke" path="res://Scripts/Menus/main_menu.gd" id="1_38aua"]
+[ext_resource type="Texture2D" uid="uid://dtnucau8210wp" path="res://Assets/Menus/row-1-column-1.png" id="2_chkef"]
+[ext_resource type="Texture2D" uid="uid://diwbn6t13u58h" path="res://Assets/Menus/row-1-column-2.png" id="3_neey8"]
+[ext_resource type="Texture2D" uid="uid://wjgnp8w105aw" path="res://Assets/Menus/row-1-column-3.png" id="4_4fgt5"]
+[ext_resource type="Texture2D" uid="uid://b4ku3ljyuvfv7" path="res://Assets/Menus/row-1-column-4.png" id="5_j4kqa"]
+[ext_resource type="Texture2D" uid="uid://cup3j08c7ihah" path="res://Assets/Menus/row-1-column-5.png" id="6_anmaw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pha2q"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 5
+shadow_offset = Vector2(0, 4)
+
+[node name="main_menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_38aua")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0825
+anchor_top = 0.548889
+anchor_right = 0.38625
+anchor_bottom = 0.926667
+grow_vertical = 0
+theme_override_constants/separation = 19
+metadata/_edit_use_anchors_ = true
+
+[node name="StartBtn" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+focus_neighbor_top = NodePath("../ExitBtn")
+theme_override_colors/font_color = Color(0.47788, 0.47788, 0.47788, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 41
+theme_override_styles/normal = SubResource("StyleBoxFlat_pha2q")
+text = "Start"
+
+[node name="TutorialBtn" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.47788, 0.47788, 0.47788, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 41
+theme_override_styles/normal = SubResource("StyleBoxFlat_pha2q")
+text = "Tutorial
+"
+
+[node name="OptionsBtn" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.47788, 0.47788, 0.47788, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 41
+theme_override_styles/normal = SubResource("StyleBoxFlat_pha2q")
+text = "Options
+"
+
+[node name="ExitBtn" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+focus_neighbor_bottom = NodePath("../StartBtn")
+theme_override_colors/font_color = Color(0.47788, 0.47788, 0.47788, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 41
+theme_override_styles/normal = SubResource("StyleBoxFlat_pha2q")
+text = "Exit
+"
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="Panel"]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="Panel/ParallaxBackground"]
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/ParallaxBackground/ParallaxLayer"]
+scale = Vector2(4.99679, 4.99375)
+texture = ExtResource("2_chkef")
+centered = false
+
+[node name="ParallaxLayer2" type="ParallaxLayer" parent="Panel/ParallaxBackground"]
+motion_scale = Vector2(0.8, 0.8)
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/ParallaxBackground/ParallaxLayer2"]
+scale = Vector2(4.99679, 4.99375)
+texture = ExtResource("3_neey8")
+centered = false
+
+[node name="ParallaxLayer3" type="ParallaxLayer" parent="Panel/ParallaxBackground"]
+motion_scale = Vector2(0.3, 0.3)
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/ParallaxBackground/ParallaxLayer3"]
+scale = Vector2(4.99679, 4.99375)
+texture = ExtResource("4_4fgt5")
+centered = false
+
+[node name="ParallaxLayer4" type="ParallaxLayer" parent="Panel/ParallaxBackground"]
+motion_scale = Vector2(0.2, 0.2)
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/ParallaxBackground/ParallaxLayer4"]
+scale = Vector2(4.99679, 4.99375)
+texture = ExtResource("5_j4kqa")
+centered = false
+
+[node name="ParallaxLayer5" type="ParallaxLayer" parent="Panel/ParallaxBackground"]
+motion_scale = Vector2(0.1, 0.1)
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/ParallaxBackground/ParallaxLayer5"]
+scale = Vector2(4.99679, 4.99375)
+texture = ExtResource("6_anmaw")
+centered = false
+
+[connection signal="pressed" from="VBoxContainer/StartBtn" to="." method="_on_start_btn_pressed"]
+[connection signal="pressed" from="VBoxContainer/OptionsBtn" to="." method="_on_options_btn_pressed"]
+[connection signal="pressed" from="VBoxContainer/ExitBtn" to="." method="_on_exit_btn_pressed"]

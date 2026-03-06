@@ -1,0 +1,7 @@
+"Platform Announcer": Ba Ba Bum!
+"Platform Announcer": Your next service to depart from platform 1 will be the 12\:35 -garbled- train, stopping all stations to -muffled-.
+"Platform Announcer": Then running express from -something-to-something-
+"Platform Announcer": Then, stopping all stations to -intelligible-
+- Take the express service (+30 mins)
+	I saved time by catching the express service!
+	do Global.change_time(30)

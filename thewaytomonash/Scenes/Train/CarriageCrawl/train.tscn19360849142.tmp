@@ -1,0 +1,15 @@
+[gd_scene load_steps=5 format=3 uid="uid://snuryddl554v"]
+
+[ext_resource type="Script" uid="uid://clyg3fcd7psob" path="res://Scripts/CarriageCrawl/train.gd" id="1_f7y02"]
+[ext_resource type="PackedScene" uid="uid://cpjchkh6j3ssp" path="res://Scenes/Train/CarriageCrawl/carriage_middle.tscn" id="2_d8vkq"]
+[ext_resource type="PackedScene" uid="uid://bs0wqryqxdhbj" path="res://Scenes/Train/CarriageCrawl/carriage_end.tscn" id="3_n5yla"]
+[ext_resource type="PackedScene" uid="uid://fv8qmuy1clpb" path="res://Scenes/Train/CarriageCrawl/player_cam.tscn" id="4_d8vkq"]
+
+[node name="train" type="Node2D"]
+script = ExtResource("1_f7y02")
+carriage_middle = ExtResource("2_d8vkq")
+carriage_end = ExtResource("3_n5yla")
+
+[node name="PlayerCam" parent="." instance=ExtResource("4_d8vkq")]
+z_index = 1
+position = Vector2(31, 52)

@@ -1,0 +1,9 @@
+Me: Let's see, so the map says to get off at Huntingdale...
+Me: Ah, this is my stop!
+Me: Phew! Almost missed it.
+"Platform Announcer": The next train passing by Hughesdale will be the-...
+Me: ...Huh?
+Me: Crap! I got off at the wrong stop!
+- Wait for the next train (-30 minutes)
+	Me: I should pay attention to announcements and signage better...
+	do Global.change_time(-30)

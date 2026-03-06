@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dr767fbtmes5e"]
+
+[ext_resource type="Script" uid="uid://b6etxcfhdp28" path="res://Scripts/Common/audio_stream_player_2d.gd" id="1_vr0mh"]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer"]
+script = ExtResource("1_vr0mh")

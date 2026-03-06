@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://dgpheo2wwsyed"]
+
+[ext_resource type="Script" uid="uid://ca2oibsiix2he" path="res://Scripts/Map/checkpoint_generator.gd" id="1_uwo84"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gqbix"]
+size = Vector2(4.25, 420.688)
+
+[node name="CheckpointGenerator" type="Node2D"]
+script = ExtResource("1_uwo84")
+
+[node name="GeneratorArea" type="Area2D" parent="."]
+
+[node name="Rect" type="CollisionShape2D" parent="GeneratorArea"]
+shape = SubResource("RectangleShape2D_gqbix")

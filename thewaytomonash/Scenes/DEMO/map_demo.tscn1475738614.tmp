@@ -1,0 +1,103 @@
+[gd_scene load_steps=9 format=3 uid="uid://d2igljxhmiim"]
+
+[ext_resource type="Texture2D" uid="uid://bxygushqo685s" path="res://Assets/Map/MapBackground.png" id="1_unj0x"]
+[ext_resource type="Script" uid="uid://clxst5s66ihfi" path="res://Scripts/Map/map_demo.gd" id="1_wqgec"]
+[ext_resource type="Script" uid="uid://gf4ycxxkdqan" path="res://Scripts/Map/place_checkpoints.gd" id="2_4cm1d"]
+[ext_resource type="Script" uid="uid://wl6b00cgx5qg" path="res://Scripts/Map/game_state.gd" id="4_ptipb"]
+[ext_resource type="Script" uid="uid://dqwm0bo3w7v1x" path="res://Scripts/Map/clip_map.gd" id="4_wqgec"]
+[ext_resource type="FontFile" uid="uid://qbwlx2hvqbf7" path="res://Assets/Fonts/Minecraft.ttf" id="5_2tfhq"]
+[ext_resource type="Script" uid="uid://cads70icd5806" path="res://Scripts/Map/node_container.gd" id="5_mkwn2"]
+[ext_resource type="Script" uid="uid://dubh002vxmm57" path="res://Scripts/Map/player_map.gd" id="6_unj0x"]
+
+[node name="MAP_DEMO" type="Node2D"]
+script = ExtResource("1_wqgec")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="MapBackground" type="Sprite2D" parent="CanvasLayer"]
+z_index = -1
+texture_filter = 1
+position = Vector2(800, 450)
+texture = ExtResource("1_unj0x")
+
+[node name="Map" type="Node2D" parent="."]
+z_index = -1
+
+[node name="PlaceCheckpoints" type="Node2D" parent="Map"]
+script = ExtResource("2_4cm1d")
+
+[node name="ClipMap" type="TextureRect" parent="Map"]
+clip_children = 1
+z_index = -2
+z_as_relative = false
+offset_left = 288.0
+offset_top = 114.0
+offset_right = 1312.0
+offset_bottom = 786.0
+script = ExtResource("4_wqgec")
+
+[node name="NodeContainer" type="Control" parent="Map/ClipMap"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_mkwn2")
+
+[node name="GameState" type="Node2D" parent="."]
+z_index = 2
+script = ExtResource("4_ptipb")
+
+[node name="Time" type="RichTextLabel" parent="GameState"]
+modulate = Color(0.94902, 1, 0.909804, 1)
+texture_filter = 3
+offset_left = 380.0
+offset_top = 153.0
+offset_right = 454.0
+offset_bottom = 176.0
+theme_override_fonts/normal_font = ExtResource("5_2tfhq")
+theme_override_font_sizes/normal_font_size = 27
+text = "00:00"
+scroll_active = false
+autowrap_mode = 0
+
+[node name="CarbonFootprint" type="RichTextLabel" parent="GameState"]
+modulate = Color(0.94902, 1, 0.909804, 1)
+texture_filter = 1
+offset_left = 379.0
+offset_top = 228.0
+offset_right = 461.0
+offset_bottom = 257.0
+theme_override_fonts/normal_font = ExtResource("5_2tfhq")
+theme_override_font_sizes/normal_font_size = 27
+text = "0g"
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Money" type="RichTextLabel" parent="GameState"]
+modulate = Color(0.94902, 1, 0.909804, 1)
+texture_filter = 1
+offset_left = 379.0
+offset_top = 190.0
+offset_right = 461.0
+offset_bottom = 219.0
+theme_override_fonts/normal_font = ExtResource("5_2tfhq")
+theme_override_font_sizes/normal_font_size = 27
+text = "$0"
+scroll_active = false
+autowrap_mode = 0
+
+[node name="PlayerMap" type="Node2D" parent="."]
+script = ExtResource("6_unj0x")
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer2"]
+offset_left = 8.0
+offset_right = 1607.0
+offset_bottom = 901.0
+mouse_force_pass_scroll_events = false
+color = Color(0, 0, 0, 1)

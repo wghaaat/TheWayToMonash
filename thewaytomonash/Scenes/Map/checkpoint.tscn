@@ -1,0 +1,89 @@
+[gd_scene load_steps=16 format=3 uid="uid://cfai6drx2aqk5"]
+
+[ext_resource type="Texture2D" uid="uid://byagwx2jnc6j" path="res://Assets/Map/CheckpointHighlight.png" id="1_7jsii"]
+[ext_resource type="Texture2D" uid="uid://cylexx5ef2gh2" path="res://Assets/Map/CheckpointDisabled.png" id="1_em8v6"]
+[ext_resource type="Texture2D" uid="uid://c8xw7hn4acb48" path="res://Assets/Map/Checkpoint.png" id="2_em8v6"]
+[ext_resource type="Script" uid="uid://bbmglgmtjd3al" path="res://Scripts/Map/checkpoint.gd" id="3_p0kus"]
+[ext_resource type="Texture2D" uid="uid://c4t4aoiykn3mo" path="res://Assets/Map/CheckpointOutline.png" id="4_e7m7y"]
+[ext_resource type="Texture2D" uid="uid://dtwyi3ynoe38r" path="res://Assets/Map/DottedPath.png" id="5_p0kus"]
+[ext_resource type="FontFile" uid="uid://qbwlx2hvqbf7" path="res://Assets/Fonts/Minecraft.ttf" id="5_qciuw"]
+[ext_resource type="Texture2D" uid="uid://bx3jvxn55uvcl" path="res://Assets/Map/Textbox.png" id="6_jsy71"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p5pve"]
+texture = ExtResource("2_em8v6")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_urblq"]
+texture = ExtResource("1_7jsii")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iw27f"]
+texture = ExtResource("1_7jsii")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p0kus"]
+texture = ExtResource("1_em8v6")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_p5pve"]
+
+[sub_resource type="SystemFont" id="SystemFont_p0kus"]
+subpixel_positioning = 0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_plj7t"]
+content_margin_left = 49.0
+content_margin_top = 48.0
+content_margin_right = 48.0
+content_margin_bottom = 48.0
+texture = ExtResource("6_jsy71")
+
+[node name="Checkpoint" type="Button"]
+z_index = 3
+texture_filter = 1
+offset_left = 414.0
+offset_top = 447.0
+offset_right = 550.0
+offset_bottom = 583.0
+scale = Vector2(0.243812, 0.243812)
+theme_override_styles/normal = SubResource("StyleBoxTexture_p5pve")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_urblq")
+theme_override_styles/hover = SubResource("StyleBoxTexture_iw27f")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_p0kus")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_p5pve")
+script = ExtResource("3_p0kus")
+dot_texture = ExtResource("5_p0kus")
+
+[node name="CheckpointOutline" type="Sprite2D" parent="."]
+z_index = 3
+texture_filter = 1
+position = Vector2(67.6752, 67.6753)
+scale = Vector2(4.19474, 4.19474)
+texture = ExtResource("4_e7m7y")
+
+[node name="PlaceName" type="RichTextLabel" parent="."]
+z_index = 2
+layout_mode = 0
+offset_left = -209.17749
+offset_top = 176.36523
+offset_right = 360.8225
+offset_bottom = 274.80176
+theme_override_fonts/normal_font = ExtResource("5_qciuw")
+theme_override_font_sizes/normal_font_size = 64
+bbcode_enabled = true
+text = "Chadstone"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Infobox" type="RichTextLabel" parent="."]
+z_index = 6
+z_as_relative = false
+clip_contents = false
+layout_mode = 0
+offset_left = 209.178
+offset_top = -225.584
+offset_right = 779.178
+offset_bottom = 172.416
+theme_override_fonts/normal_font = SubResource("SystemFont_p0kus")
+theme_override_font_sizes/normal_font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxTexture_plj7t")
+bbcode_enabled = true
+fit_content = true
+autowrap_mode = 0

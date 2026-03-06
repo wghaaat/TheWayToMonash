@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://q7be1sdq7vuf"]
+
+[ext_resource type="Script" uid="uid://dvsnkrn2th438" path="res://Scripts/CarriageCrawl/pattern_1.gd" id="1_yquwv"]
+
+[node name="Back and Forth" type="Node2D"]
+script = ExtResource("1_yquwv")

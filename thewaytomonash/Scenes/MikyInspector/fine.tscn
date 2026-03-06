@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://dy3c8eagyfd5k"]
+
+[ext_resource type="Script" uid="uid://jl4j4rjcci48" path="res://Scripts/MikyInspector/fine.gd" id="1_gbmm7"]
+[ext_resource type="Texture2D" uid="uid://cboy61etso47o" path="res://Assets/Train/MikyInspector/fine.png" id="2_qqwla"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g15ls"]
+size = Vector2(121.214, 122.793)
+
+[node name="Fine" type="Area2D"]
+z_index = 2
+position = Vector2(0, 6.1035156e-05)
+scale = Vector2(0.835, 0.835)
+script = ExtResource("1_gbmm7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.365273, 0.539101)
+scale = Vector2(1.21032, 1.21733)
+shape = SubResource("RectangleShape2D_g15ls")
+
+[node name="Fine" type="Sprite2D" parent="."]
+position = Vector2(2.625, 2.625)
+scale = Vector2(3.584, 3.866)
+texture = ExtResource("2_qqwla")

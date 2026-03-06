@@ -1,0 +1,39 @@
+{
+  "type": {
+	"cycling": {
+	  "header": "Cycling",
+	  "costPerKm": 0,
+	  "co2PerKm": 0,
+	  "timePerKm": 0.067,
+	  "flatFee": 0
+	},
+	"walking": {
+	  "header": "Walking",
+	  "costPerKm": 0,
+	  "co2PerKm": 0,
+	  "timePerKm": 0.2,
+	  "flatFee": 0
+	},
+	"train": {
+	  "header": "DE86 Train",
+	  "costPerKm": 0.00,
+	  "co2PerKm": 0.05,
+	  "timePerKm": 0.017,
+	  "flatFee": 3.75
+	},
+	"bus": {
+	  "header": "Bus",
+	  "costPerKm": 0.00,
+	  "co2PerKm": 0.18,
+	  "timePerKm": 0.025,
+	  "flatFee": 3.75
+	},
+	"driving": {
+	  "header": "Driving",
+	  "costPerKm": 0.50,
+	  "co2PerKm": 0.18,
+	  "timePerKm": 0.017,
+	  "flatFee": 0
+	}
+  }
+}

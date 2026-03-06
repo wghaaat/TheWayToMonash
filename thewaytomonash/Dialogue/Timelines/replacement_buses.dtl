@@ -1,0 +1,7 @@
+join Worker center [animation="Bounce In"]
+Worker: Woah, sorry pal.
+Worker: A signal fault has stopped all trains in the area.
+Worker: Replacement bus services will be arranged shortly.
+- Wait for replacement bus (-1 hour)
+	Waited for bus.
+	do Global.change_time(-60)

@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://by100eo6ldyty"]
+
+[ext_resource type="Texture2D" uid="uid://v0nuvf1m2j4a" path="res://Assets/Train/CarriageCrawl/goal_seat.png" id="1_vp5a8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gc32r"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y6kks"]
+size = Vector2(15, 16)
+
+[node name="Seat" type="Sprite2D" groups=["Seats"]]
+texture = ExtResource("1_vp5a8")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." groups=["Goal", "Seats"]]
+collision_layer = 2
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("RectangleShape2D_gc32r")
+
+[node name="Area2D" type="Area2D" parent="." groups=["Goal", "Seats"]]
+collision_layer = 2
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_y6kks")

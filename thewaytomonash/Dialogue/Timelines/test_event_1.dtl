@@ -1,0 +1,8 @@
+Me: This is a test event!
+Me: When it's over, I should be back in the game!
+- Get 5 dollars
+	Me: Nice
+	do Global.change_money(10)
+- Get 10 dollars
+	do Global.change_money(-5)
+	Me: Your greed sickens me

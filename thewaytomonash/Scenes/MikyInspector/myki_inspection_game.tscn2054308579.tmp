@@ -1,0 +1,134 @@
+[gd_scene load_steps=13 format=3 uid="uid://c6mr3fi0k2xej"]
+
+[ext_resource type="Script" uid="uid://edi5dn4m48d3" path="res://Scenes/miky_inspector/card_scanner.gd" id="1_c42kk"]
+[ext_resource type="Script" uid="uid://i8e1yr4dlx5c" path="res://Scenes/miky_inspector/myki_inspection_game.gd" id="1_d8c42"]
+[ext_resource type="Texture2D" uid="uid://clt4wua4oxip4" path="res://icon.svg" id="1_mo5s8"]
+[ext_resource type="Script" uid="uid://es3xrf7oxl5" path="res://Scenes/miky_inspector/date_time.gd" id="2_jl5vo"]
+[ext_resource type="FontFile" uid="uid://qbwlx2hvqbf7" path="res://Assets/Fonts/Minecraft.ttf" id="2_leeov"]
+[ext_resource type="Script" uid="uid://4gt210kql0se" path="res://Scenes/miky_inspector/card_holder.gd" id="3_ckjpo"]
+[ext_resource type="Script" uid="uid://c35klf5pjt11q" path="res://Scenes/miky_inspector/return_area.gd" id="7_leeov"]
+[ext_resource type="Script" uid="uid://c26gv6kiogqaa" path="res://Scenes/miky_inspector/score.gd" id="8_jl5vo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_daq3x"]
+size = Vector2(411, 656)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jl5vo"]
+texture = ExtResource("1_mo5s8")
+modulate_color = Color(0.473976, 0.473976, 0.473976, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wumxs"]
+texture = ExtResource("1_mo5s8")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d8c42"]
+size = Vector2(1139, 187.25)
+
+[node name="MikyGame" type="Node2D"]
+script = ExtResource("1_d8c42")
+
+[node name="DateTime" type="Node2D" parent="."]
+position = Vector2(1447, 837)
+script = ExtResource("2_jl5vo")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="DateTime"]
+offset_left = -12.0
+offset_top = 28.0
+offset_right = 154.0
+offset_bottom = 68.0
+theme_override_fonts/normal_font = ExtResource("2_leeov")
+theme_override_font_sizes/normal_font_size = 35
+text = "00/00/00"
+
+[node name="WorkScreen" type="Node2D" parent="."]
+
+[node name="CardScanner" type="Area2D" parent="WorkScreen"]
+z_index = 1
+position = Vector2(184, 333)
+scale = Vector2(0.552742, 0.920248)
+script = ExtResource("1_c42kk")
+
+[node name="Scanning" type="Sprite2D" parent="WorkScreen/CardScanner"]
+visible = false
+z_index = 2
+position = Vector2(72, -27)
+texture = ExtResource("1_mo5s8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorkScreen/CardScanner"]
+position = Vector2(74, 100)
+shape = SubResource("RectangleShape2D_daq3x")
+
+[node name="Icon" type="Sprite2D" parent="WorkScreen/CardScanner"]
+position = Vector2(76, 101)
+scale = Vector2(3.14959, 5.26578)
+texture = ExtResource("1_mo5s8")
+
+[node name="Screen" type="RichTextLabel" parent="WorkScreen/CardScanner"]
+offset_left = -42.0
+offset_top = -97.0
+offset_right = 302.0
+offset_bottom = -22.0
+theme_override_fonts/normal_font = ExtResource("2_leeov")
+theme_override_font_sizes/normal_font_size = 32
+text = "Hold card under device to scan"
+
+[node name="FineButton" type="Button" parent="WorkScreen/CardScanner"]
+offset_left = -21.71
+offset_top = 47.8132
+offset_right = 172.29
+offset_bottom = 79.8132
+theme_override_styles/disabled = SubResource("StyleBoxTexture_jl5vo")
+theme_override_styles/normal = SubResource("StyleBoxTexture_wumxs")
+disabled = true
+
+[node name="CardHolder" type="Node2D" parent="WorkScreen"]
+position = Vector2(1092, 7)
+script = ExtResource("3_ckjpo")
+
+[node name="ReturnArea" type="Area2D" parent="."]
+visible = false
+monitoring = false
+script = ExtResource("7_leeov")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ReturnArea"]
+position = Vector2(995, -33)
+shape = SubResource("RectangleShape2D_d8c42")
+
+[node name="Icon" type="Sprite2D" parent="ReturnArea/CollisionShape2D"]
+position = Vector2(5, 1)
+scale = Vector2(8.6556, 1.23833)
+texture = ExtResource("1_mo5s8")
+
+[node name="Score" type="Node2D" parent="."]
+script = ExtResource("8_jl5vo")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Score"]
+offset_left = 25.0
+offset_top = 19.0
+offset_right = 267.0
+offset_bottom = 59.0
+theme_override_fonts/normal_font = ExtResource("2_leeov")
+theme_override_font_sizes/normal_font_size = 31
+text = "Score:"
+
+[node name="NextCustomer" type="Button" parent="."]
+visible = false
+offset_left = 752.0
+offset_top = 732.0
+offset_right = 968.0
+offset_bottom = 827.0
+disabled = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="NextCustomer"]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 26.0
+offset_right = 234.0
+offset_bottom = 94.0
+theme_override_fonts/normal_font = ExtResource("2_leeov")
+theme_override_font_sizes/normal_font_size = 60
+text = "NEXT!"
+
+[connection signal="area_entered" from="WorkScreen/CardScanner" to="WorkScreen/CardScanner" method="_on_area_entered"]
+[connection signal="area_exited" from="WorkScreen/CardScanner" to="WorkScreen/CardScanner" method="_on_area_exited"]
+[connection signal="pressed" from="WorkScreen/CardScanner/FineButton" to="." method="_on_fine_button_pressed"]
+[connection signal="area_entered" from="ReturnArea" to="." method="_on_area_2d_area_entered"]
+[connection signal="pressed" from="NextCustomer" to="." method="_on_next_customer_pressed"]

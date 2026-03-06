@@ -1,0 +1,407 @@
+[gd_scene load_steps=20 format=3 uid="uid://bc375m7le21rw"]
+
+[ext_resource type="Script" uid="uid://dv6uc07yjetke" path="res://Scripts/Menus/main_menu.gd" id="1_38aua"]
+[ext_resource type="Texture2D" uid="uid://dtnucau8210wp" path="res://Assets/Menus/row-1-column-1.png" id="2_chkef"]
+[ext_resource type="Script" uid="uid://calwevupjhgul" path="res://Scripts/Menus/parallax_background.gd" id="2_neey8"]
+[ext_resource type="Shader" uid="uid://cedf1f0tq5ygv" path="res://Scenes/Menus/main_menu.gdshader" id="3_4fgt5"]
+[ext_resource type="Texture2D" uid="uid://diwbn6t13u58h" path="res://Assets/Menus/row-1-column-2.png" id="3_neey8"]
+[ext_resource type="Texture2D" uid="uid://wjgnp8w105aw" path="res://Assets/Menus/row-1-column-3.png" id="4_4fgt5"]
+[ext_resource type="Texture2D" uid="uid://b4ku3ljyuvfv7" path="res://Assets/Menus/row-1-column-4.png" id="5_j4kqa"]
+[ext_resource type="Texture2D" uid="uid://cup3j08c7ihah" path="res://Assets/Menus/row-1-column-5.png" id="6_anmaw"]
+[ext_resource type="Script" uid="uid://dekroo7d6uq0i" path="res://Scripts/Menus/credit_btn.gd" id="9_j4kqa"]
+[ext_resource type="FontFile" uid="uid://qbwlx2hvqbf7" path="res://Assets/Fonts/Minecraft.ttf" id="10_anmaw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j4kqa"]
+shader = ExtResource("3_4fgt5")
+shader_parameter/uv_scale = Vector2(1.2, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4fgt5"]
+shader = ExtResource("3_4fgt5")
+shader_parameter/uv_scale = Vector2(1.2, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_anmaw"]
+shader = ExtResource("3_4fgt5")
+shader_parameter/uv_scale = Vector2(1.2, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ftsii"]
+shader = ExtResource("3_4fgt5")
+shader_parameter/uv_scale = Vector2(1.2, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lg1h6"]
+shader = ExtResource("3_4fgt5")
+shader_parameter/uv_scale = Vector2(1.2, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pha2q"]
+bg_color = Color(0.67069, 0.67069, 0.67069, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 5
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j4kqa"]
+bg_color = Color(0.458405, 0.458405, 0.458405, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 5
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4fgt5"]
+bg_color = Color(0.903598, 0.903598, 0.903598, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 5
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="Theme" id="Theme_j4kqa"]
+default_font = ExtResource("10_anmaw")
+default_font_size = 46
+
+[node name="main_menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_38aua")
+
+[node name="Panel" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="Panel"]
+script = ExtResource("2_neey8")
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="Panel/ParallaxBackground"]
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/ParallaxBackground/ParallaxLayer"]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_j4kqa")
+scale = Vector2(5, 5)
+texture = ExtResource("2_chkef")
+centered = false
+region_rect = Rect2(-7.5, -10.5, 334.5, 199.75)
+
+[node name="ParallaxLayer2" type="ParallaxLayer" parent="Panel/ParallaxBackground"]
+motion_scale = Vector2(5, 5)
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/ParallaxBackground/ParallaxLayer2"]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_4fgt5")
+scale = Vector2(4.99679, 4.99375)
+texture = ExtResource("3_neey8")
+centered = false
+
+[node name="ParallaxLayer3" type="ParallaxLayer" parent="Panel/ParallaxBackground"]
+motion_scale = Vector2(0.3, 0.3)
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/ParallaxBackground/ParallaxLayer3"]
+material = SubResource("ShaderMaterial_anmaw")
+scale = Vector2(4.99679, 4.99375)
+texture = ExtResource("4_4fgt5")
+centered = false
+
+[node name="ParallaxLayer4" type="ParallaxLayer" parent="Panel/ParallaxBackground"]
+motion_scale = Vector2(0.2, 0.2)
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/ParallaxBackground/ParallaxLayer4"]
+material = SubResource("ShaderMaterial_ftsii")
+scale = Vector2(4.99679, 4.99375)
+texture = ExtResource("5_j4kqa")
+centered = false
+
+[node name="ParallaxLayer5" type="ParallaxLayer" parent="Panel/ParallaxBackground"]
+motion_scale = Vector2(0.1, 0.1)
+
+[node name="Sprite2D" type="Sprite2D" parent="Panel/ParallaxBackground/ParallaxLayer5"]
+material = SubResource("ShaderMaterial_lg1h6")
+scale = Vector2(4.99679, 4.99375)
+texture = ExtResource("6_anmaw")
+centered = false
+
+[node name="MainMenu" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.07
+anchor_top = 0.66
+anchor_right = 0.3025
+anchor_bottom = 0.94
+offset_top = -81.9998
+grow_vertical = 0
+theme_override_constants/separation = 16
+metadata/_edit_use_anchors_ = true
+
+[node name="StartBtn" type="Button" parent="MainMenu"]
+layout_mode = 2
+size_flags_vertical = 3
+focus_neighbor_top = NodePath("../ExitBtn")
+theme_override_colors/font_color = Color(0.47788, 0.47788, 0.47788, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 41
+theme_override_styles/normal = SubResource("StyleBoxFlat_pha2q")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_j4kqa")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4fgt5")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_j4kqa")
+theme_override_styles/focus = SubResource("StyleBoxFlat_4fgt5")
+text = "Start"
+
+[node name="LeaderboardBtn" type="Button" parent="MainMenu"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.47788, 0.47788, 0.47788, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 41
+theme_override_styles/normal = SubResource("StyleBoxFlat_pha2q")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_j4kqa")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4fgt5")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_j4kqa")
+theme_override_styles/focus = SubResource("StyleBoxFlat_4fgt5")
+text = "Leaderboard
+"
+
+[node name="OptionsBtn" type="Button" parent="MainMenu"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.47788, 0.47788, 0.47788, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 41
+theme_override_styles/normal = SubResource("StyleBoxFlat_pha2q")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_j4kqa")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4fgt5")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_j4kqa")
+theme_override_styles/focus = SubResource("StyleBoxFlat_4fgt5")
+text = "Options
+"
+
+[node name="ExitBtn" type="Button" parent="MainMenu"]
+layout_mode = 2
+size_flags_vertical = 3
+focus_neighbor_bottom = NodePath("../StartBtn")
+theme_override_colors/font_color = Color(0.47788, 0.47788, 0.47788, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 41
+theme_override_styles/normal = SubResource("StyleBoxFlat_pha2q")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_j4kqa")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4fgt5")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_j4kqa")
+theme_override_styles/focus = SubResource("StyleBoxFlat_4fgt5")
+text = "Exit
+"
+
+[node name="DemoBtn" type="Button" parent="MainMenu"]
+layout_mode = 2
+size_flags_vertical = 3
+focus_neighbor_top = NodePath("../ExitBtn")
+theme_override_colors/font_color = Color(0.47788, 0.47788, 0.47788, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 41
+theme_override_styles/normal = SubResource("StyleBoxFlat_pha2q")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_j4kqa")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4fgt5")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_j4kqa")
+theme_override_styles/focus = SubResource("StyleBoxFlat_4fgt5")
+text = "Demo
+"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -76.0
+offset_top = 128.0
+offset_right = 76.0
+offset_bottom = 151.0
+grow_horizontal = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 6
+theme_override_font_sizes/font_size = 66
+text = "The Way to Monash"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OptionsMenu" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CreditsMenu" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TutorialMenu" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TutorialBtn" type="Button" parent="."]
+layout_mode = 1
+offset_left = 1320.0
+offset_top = 24.0
+offset_right = 1547.0
+offset_bottom = 95.0
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.47788, 0.47788, 0.47788, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 41
+theme_override_styles/normal = SubResource("StyleBoxFlat_pha2q")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_j4kqa")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4fgt5")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_j4kqa")
+theme_override_styles/focus = SubResource("StyleBoxFlat_4fgt5")
+text = "Tutorial
+"
+
+[node name="CreditBtn" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1320.0
+offset_top = 774.0
+offset_right = 1552.0
+offset_bottom = 848.0
+size_flags_vertical = 3
+focus_neighbor_bottom = NodePath("../MainMenu/StartBtn")
+theme_override_colors/font_color = Color(0.47788, 0.47788, 0.47788, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 41
+theme_override_styles/normal = SubResource("StyleBoxFlat_pha2q")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_j4kqa")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4fgt5")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_j4kqa")
+theme_override_styles/focus = SubResource("StyleBoxFlat_4fgt5")
+text = "Credits
+"
+script = ExtResource("9_j4kqa")
+
+[node name="Panel2" type="Panel" parent="CreditBtn"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1331.0
+offset_top = -789.0
+offset_right = -1331.0
+offset_bottom = -789.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(7.0399995, 12.680001)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CreditBtn/Panel2"]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 0
+offset_left = 1.5625
+offset_top = 1.419558
+offset_right = 2570.3152
+offset_bottom = 1299.5955
+scale = Vector2(0.08842062, 0.05443211)
+theme = SubResource("Theme_j4kqa")
+text = "
+
+
+
+
+
+Music
+
+Ben Burnes
+Abstraction - Music Loop Bundle
+abstractionmusic.com
+
+Art Assets
+
+LimeZu
+Modern Exteriors - Asset Pack
+https://limezu.itch.io/modernexteriors
+
+Modern Interiors - Asset Pack
+https://limezu.itch.io/moderninteriors
+
+Lead Programmer
+Feng Ma
+
+Lead Artist
+Grant Zhong
+
+Lead Writer
+Daniel Derek Michael Cornelius
+
+Game Design
+Nayeer Umran Alam
+
+Made for Unit FIT3161/3162, Faculty of IT, Monash University
+
+Thank you so much for playing!
+
+
+
+"
+horizontal_alignment = 1
+
+[node name="Close" type="Button" parent="CreditBtn/Panel2"]
+layout_mode = 0
+offset_left = 188.77843
+offset_top = 61.593056
+offset_right = 415.77844
+offset_bottom = 132.59305
+scale = Vector2(0.14664672, 0.08312082)
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.47788, 0.47788, 0.47788, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 41
+theme_override_styles/normal = SubResource("StyleBoxFlat_pha2q")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_j4kqa")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4fgt5")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_j4kqa")
+theme_override_styles/focus = SubResource("StyleBoxFlat_4fgt5")
+text = "Close
+"
+
+[connection signal="pressed" from="MainMenu/StartBtn" to="." method="_on_start_btn_pressed"]
+[connection signal="pressed" from="MainMenu/OptionsBtn" to="." method="_on_options_btn_pressed"]
+[connection signal="pressed" from="MainMenu/ExitBtn" to="." method="_on_exit_btn_pressed"]
+[connection signal="pressed" from="MainMenu/DemoBtn" to="." method="_on_demo_btn_pressed"]
+[connection signal="pressed" from="CreditBtn" to="CreditBtn" method="_on_pressed"]
+[connection signal="pressed" from="CreditBtn/Panel2/Close" to="CreditBtn" method="_on_close_pressed"]

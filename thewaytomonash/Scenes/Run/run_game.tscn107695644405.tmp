@@ -1,0 +1,326 @@
+[gd_scene load_steps=24 format=3 uid="uid://cd8t5adhjixsu"]
+
+[ext_resource type="Script" uid="uid://di83c1tm0vc5l" path="res://Scripts/Run/character_body_2d.gd" id="1_n555l"]
+[ext_resource type="PackedScene" uid="uid://bcvwwxsx4ekau" path="res://Scenes/Run/background.tscn" id="3_epypp"]
+[ext_resource type="PackedScene" uid="uid://doxt4altoqk7q" path="res://Scenes/Run/enemy_spawner.tscn" id="3_kdubu"]
+[ext_resource type="Script" uid="uid://3ygy3obrpaog" path="res://Scripts/Run/progress_bar.gd" id="4_dvb3y"]
+[ext_resource type="Script" uid="uid://uxdpy01ywpdd" path="res://Scripts/Run/countdown_timer.gd" id="5_6cgeh"]
+[ext_resource type="Texture2D" uid="uid://b8oc5cco55gdy" path="res://Assets/Walk/Run/Skins/1.png" id="5_qepka"]
+
+[sub_resource type="GDScript" id="GDScript_0hol4"]
+script/source = "extends Node2D
+
+var progress
+const LENGTH = 2000
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	var player = get_node(\"Player\")
+	progress = player.global_position.x/LENGTH
+	if progress > 1:
+		game_over()
+	
+
+
+func _on_timer_timeout() -> void:
+	game_over()
+	
+func game_over():
+	var end_game = load(\"res://Scenes/Run/end_screen.tscn\").instantiate()
+	get_tree().root.add_child(end_game)
+	end_game.final_score(1,1,1)
+	get_tree().current_scene.queue_free()
+	get_tree().current_scene = end_game
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0e48y"]
+size = Vector2(51, 101)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kdubu"]
+size = Vector2(66, 108)
+
+[sub_resource type="LabelSettings" id="LabelSettings_kdubu"]
+font_size = 100
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_qepka"]
+resource_name = "walk_right"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [112, 113, 114, 115, 116, 117]
+}
+
+[sub_resource type="Animation" id="Animation_wgy2f"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [112]
+}
+
+[sub_resource type="Animation" id="Animation_4bnmu"]
+resource_name = "walk_left"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [125, 125, 126, 127, 128, 129]
+}
+
+[sub_resource type="Animation" id="Animation_vyqmn"]
+resource_name = "walk_up"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [118, 119, 120, 121, 122, 123]
+}
+
+[sub_resource type="Animation" id="Animation_wcxoe"]
+resource_name = "walk_down"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [130, 131, 132, 133, 134, 135]
+}
+
+[sub_resource type="Animation" id="Animation_y50rg"]
+resource_name = "idle_left"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.100000024, 0.19999999, 0.3, 0.39999998, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [68, 69, 70, 71, 72, 73]
+}
+
+[sub_resource type="Animation" id="Animation_rl3li"]
+resource_name = "idle_up"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [62, 63, 64, 65, 66, 67]
+}
+
+[sub_resource type="Animation" id="Animation_j0yp3"]
+resource_name = "idle_down"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [74, 75, 76, 77, 78, 79]
+}
+
+[sub_resource type="Animation" id="Animation_px1cv"]
+resource_name = "idle_right"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [56, 57, 58, 59, 60, 61]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4bnmu"]
+_data = {
+&"RESET": SubResource("Animation_wgy2f"),
+&"idle_down": SubResource("Animation_j0yp3"),
+&"idle_left": SubResource("Animation_y50rg"),
+&"idle_right": SubResource("Animation_px1cv"),
+&"idle_up": SubResource("Animation_rl3li"),
+&"walk_down": SubResource("Animation_wcxoe"),
+&"walk_left": SubResource("Animation_4bnmu"),
+&"walk_right": SubResource("Animation_qepka"),
+&"walk_up": SubResource("Animation_vyqmn")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_epypp"]
+size = Vector2(688, 31)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0hol4"]
+size = Vector2(54.25, 905)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q6r6c"]
+size = Vector2(559.5, 20.75)
+
+[node name="World" type="Node2D"]
+script = SubResource("GDScript_0hol4")
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(-535, -243)
+script = ExtResource("1_n555l")
+
+[node name="PlayerCollision" type="CollisionShape2D" parent="Player"]
+position = Vector2(527.5, 258.5)
+shape = SubResource("RectangleShape2D_0e48y")
+
+[node name="PlayerHitbox" type="Area2D" parent="Player"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/PlayerHitbox"]
+position = Vector2(527, 259)
+shape = SubResource("RectangleShape2D_kdubu")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Player"]
+position = Vector2(524, 255)
+remote_path = NodePath("../../Camera2D")
+
+[node name="EnemySpawner" parent="Player" instance=ExtResource("3_kdubu")]
+position = Vector2(633, 239)
+
+[node name="HealthBar" type="CanvasLayer" parent="Player"]
+
+[node name="ProgressBar" type="ProgressBar" parent="Player/HealthBar"]
+offset_left = 125.0
+offset_top = 180.0
+offset_right = 306.0
+offset_bottom = 207.0
+script = ExtResource("4_dvb3y")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="Player/HealthBar/ProgressBar"]
+layout_mode = 0
+offset_left = -1.0
+offset_top = -6.0
+offset_right = 182.0
+offset_bottom = 34.0
+
+[node name="CountdownTimer" type="Node" parent="Player/HealthBar"]
+script = ExtResource("5_6cgeh")
+
+[node name="Timer" type="Timer" parent="Player/HealthBar/CountdownTimer"]
+wait_time = 60.0
+one_shot = true
+
+[node name="Label" type="Label" parent="Player/HealthBar/CountdownTimer"]
+modulate = Color(0.0470588, 0.0392157, 0, 1)
+top_level = true
+offset_left = 83.0
+offset_top = 67.0
+offset_right = 276.0
+offset_bottom = 172.0
+label_settings = SubResource("LabelSettings_kdubu")
+
+[node name="InvincibilityTimer" type="Timer" parent="Player"]
+wait_time = 3.0
+one_shot = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Player"]
+texture_filter = 1
+position = Vector2(530, 236)
+scale = Vector2(5, 5)
+texture = ExtResource("5_qepka")
+hframes = 56
+vframes = 20
+frame = 112
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player/Sprite2D"]
+libraries = {
+&"": SubResource("AnimationLibrary_4bnmu")
+}
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(-11, 12)
+limit_left = -10000012
+limit_top = -181
+limit_right = 9999988
+limit_bottom = 219
+drag_vertical_enabled = true
+
+[node name="Background" parent="Camera2D" instance=ExtResource("3_epypp")]
+
+[node name="WorldBarriers" type="StaticBody2D" parent="."]
+
+[node name="TopBarrier" type="CollisionShape2D" parent="WorldBarriers"]
+position = Vector2(-179, -447)
+scale = Vector2(1000000, 1)
+shape = SubResource("RectangleShape2D_epypp")
+
+[node name="LeftBarrier" type="CollisionShape2D" parent="WorldBarriers"]
+position = Vector2(-602.875, 21.5)
+shape = SubResource("RectangleShape2D_0hol4")
+
+[node name="BottomBarrier" type="CollisionShape2D" parent="WorldBarriers"]
+position = Vector2(-320, 482)
+scale = Vector2(100000000, 1)
+shape = SubResource("RectangleShape2D_q6r6c")
+
+[connection signal="timeout" from="Player/HealthBar/CountdownTimer/Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Player/InvincibilityTimer" to="Player" method="_on_invincibility_timer_timeout"]

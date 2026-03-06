@@ -1,0 +1,83 @@
+[gd_scene load_steps=14 format=3 uid="uid://nkjai636cp2k"]
+
+[ext_resource type="Texture2D" uid="uid://c8xw7hn4acb48" path="res://Assets/Map/Checkpoint.png" id="1_yitfe"]
+[ext_resource type="Texture2D" uid="uid://byagwx2jnc6j" path="res://Assets/Map/CheckpointHighlight.png" id="2_6ten2"]
+[ext_resource type="Texture2D" uid="uid://cylexx5ef2gh2" path="res://Assets/Map/CheckpointDisabled.png" id="3_2ioqo"]
+[ext_resource type="Script" uid="uid://c3dydhd4pcpav" path="res://Scripts/Map/goal_node.gd" id="4_u75ce"]
+[ext_resource type="Texture2D" uid="uid://c4t4aoiykn3mo" path="res://Assets/Map/CheckpointOutline.png" id="6_bo7kt"]
+[ext_resource type="FontFile" uid="uid://qbwlx2hvqbf7" path="res://Assets/Fonts/Minecraft.ttf" id="7_xn1n2"]
+[ext_resource type="Texture2D" uid="uid://bx3jvxn55uvcl" path="res://Assets/Map/Textbox.png" id="8_urdu1"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p5pve"]
+texture = ExtResource("1_yitfe")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_urblq"]
+texture = ExtResource("2_6ten2")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iw27f"]
+texture = ExtResource("2_6ten2")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p0kus"]
+texture = ExtResource("3_2ioqo")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_p5pve"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_plj7t"]
+content_margin_left = 49.0
+content_margin_top = 48.0
+content_margin_right = 48.0
+content_margin_bottom = 48.0
+texture = ExtResource("8_urdu1")
+
+[node name="Goal" type="Button"]
+z_index = 3
+texture_filter = 1
+offset_left = 414.0
+offset_top = 447.0
+offset_right = 550.0
+offset_bottom = 583.0
+scale = Vector2(0.243812, 0.243812)
+theme_override_styles/normal = SubResource("StyleBoxTexture_p5pve")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_urblq")
+theme_override_styles/hover = SubResource("StyleBoxTexture_iw27f")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_p0kus")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_p5pve")
+script = ExtResource("4_u75ce")
+
+[node name="GoalOutline" type="Sprite2D" parent="."]
+z_index = 3
+texture_filter = 1
+position = Vector2(67.6752, 67.6753)
+scale = Vector2(4.19474, 4.19474)
+texture = ExtResource("6_bo7kt")
+
+[node name="Infobox" type="RichTextLabel" parent="."]
+z_index = 2
+layout_mode = 0
+offset_left = 196.87306
+offset_top = -45.116695
+offset_right = 493.87305
+offset_bottom = 114.8833
+theme_override_fonts/normal_font = ExtResource("7_xn1n2")
+theme_override_font_sizes/normal_font_size = 90
+theme_override_styles/normal = SubResource("StyleBoxTexture_plj7t")
+bbcode_enabled = true
+text = "Goal!"
+fit_content = true
+autowrap_mode = 0
+
+[node name="PlaceName" type="RichTextLabel" parent="."]
+z_index = 2
+layout_mode = 0
+offset_left = -209.17749
+offset_top = 176.36523
+offset_right = 360.8225
+offset_bottom = 274.80176
+theme_override_fonts/normal_font = ExtResource("7_xn1n2")
+theme_override_font_sizes/normal_font_size = 64
+bbcode_enabled = true
+text = "Monash Campus"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1

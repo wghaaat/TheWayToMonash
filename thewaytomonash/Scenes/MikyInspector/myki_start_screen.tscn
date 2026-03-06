@@ -1,0 +1,59 @@
+[gd_scene load_steps=3 format=3 uid="uid://c48kpbq04femc"]
+
+[ext_resource type="Script" uid="uid://1wd00ur3grss" path="res://Scripts/MikyInspector/myki_start_screen.gd" id="1_7vc0g"]
+[ext_resource type="FontFile" uid="uid://qbwlx2hvqbf7" path="res://Assets/Fonts/Minecraft.ttf" id="2_xyhog"]
+
+[node name="StartScreen" type="Node2D"]
+script = ExtResource("1_7vc0g")
+
+[node name="StartGameButton" type="Button" parent="."]
+offset_left = 692.0
+offset_top = 462.0
+offset_right = 859.0
+offset_bottom = 526.0
+text = "Start Game"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="StartGameButton"]
+layout_mode = 0
+offset_left = -398.0
+offset_top = -310.0
+offset_right = 634.0
+offset_bottom = -32.0
+theme_override_fonts/normal_font = ExtResource("2_xyhog")
+theme_override_font_sizes/normal_font_size = 100
+text = "Myki Inspector Game"
+
+[node name="TutorialButton" type="Button" parent="."]
+offset_left = 691.0
+offset_top = 536.0
+offset_right = 858.0
+offset_bottom = 600.0
+text = "Tutorial"
+
+[node name="BackButton" type="Button" parent="."]
+visible = false
+offset_left = 691.0
+offset_top = 717.0
+offset_right = 858.0
+offset_bottom = 781.0
+text = "Back"
+
+[node name="Tutorial" type="RichTextLabel" parent="."]
+visible = false
+offset_left = 200.0
+offset_top = 161.0
+offset_right = 1503.0
+offset_bottom = 694.0
+theme_override_fonts/normal_font = ExtResource("2_xyhog")
+theme_override_font_sizes/normal_font_size = 40
+text = "Learn how the Myki PTV system works in Victoria. Take on the role of a Myki Inspector and check passenger's Myki's! 
+
+1. Hold each card under the scanner and check their last tapped on date
+2. If it matches the current date, return it to them. Other wise, give them a fine.
+3. If a passenger has tapped on with a concession Myki, ask for their concession card and check that it is not expired, otherwise issue a fine.
+
+Get as many points as you can before time runs out! But be careful, incorrect verdicts lose points!"
+
+[connection signal="pressed" from="StartGameButton" to="." method="_on_start_game_button_pressed"]
+[connection signal="pressed" from="TutorialButton" to="." method="_on_tutorial_button_pressed"]
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

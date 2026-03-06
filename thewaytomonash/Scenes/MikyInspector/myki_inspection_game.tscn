@@ -1,0 +1,266 @@
+[gd_scene load_steps=41 format=3 uid="uid://c6mr3fi0k2xej"]
+
+[ext_resource type="Script" uid="uid://i8e1yr4dlx5c" path="res://Scripts/MikyInspector/myki_inspection_game.gd" id="1_y01m2"]
+[ext_resource type="Script" uid="uid://es3xrf7oxl5" path="res://Scripts/MikyInspector/date_time.gd" id="2_7kvcr"]
+[ext_resource type="FontFile" uid="uid://qbwlx2hvqbf7" path="res://Assets/Fonts/Minecraft.ttf" id="3_lo2t3"]
+[ext_resource type="Script" uid="uid://edi5dn4m48d3" path="res://Scripts/MikyInspector/card_scanner.gd" id="4_snny7"]
+[ext_resource type="Script" uid="uid://4gt210kql0se" path="res://Scripts/MikyInspector/card_holder.gd" id="6_2l8gl"]
+[ext_resource type="Texture2D" uid="uid://tp06gbl0pup6" path="res://Assets/Train/MikyInspector/MikyScannerGadget.png" id="6_7kvcr"]
+[ext_resource type="Script" uid="uid://c35klf5pjt11q" path="res://Scripts/MikyInspector/return_area.gd" id="7_bt7k4"]
+[ext_resource type="Texture2D" uid="uid://ckbv1uxnvxc4n" path="res://Assets/Train/MikyInspector/conbuttonup.png" id="8_6i1ih"]
+[ext_resource type="Script" uid="uid://c26gv6kiogqaa" path="res://Scripts/MikyInspector/score.gd" id="8_oe8pk"]
+[ext_resource type="Texture2D" uid="uid://hgxmr0rd7vf0" path="res://Assets/Train/MikyInspector/conbuttondown.png" id="9_1ym8q"]
+[ext_resource type="Script" uid="uid://c1vgtj6v6mkfc" path="res://Scripts/MikyInspector/timer.gd" id="9_5g6qq"]
+[ext_resource type="Texture2D" uid="uid://bjcc6dfdvl1gt" path="res://Assets/Train/MikyInspector/conbuttonhover.png" id="10_hg765"]
+[ext_resource type="Texture2D" uid="uid://dq753vqq3ak04" path="res://Assets/Train/MikyInspector/nextbuttonup.png" id="10_wa1x5"]
+[ext_resource type="Texture2D" uid="uid://5uoqgs6xkcvl" path="res://Assets/Train/MikyInspector/nextbuttondown.png" id="11_b5f4a"]
+[ext_resource type="Texture2D" uid="uid://evwmat1xm85h" path="res://Assets/Train/MikyInspector/Basement_Singles_48x48_76.png" id="11_snny7"]
+[ext_resource type="Texture2D" uid="uid://rdall1dy70dl" path="res://Assets/Train/MikyInspector/conbuttondisabled.png" id="11_u1hv0"]
+[ext_resource type="Texture2D" uid="uid://ctulw5x6cwwtq" path="res://Assets/Train/MikyInspector/nextbuttonhover.png" id="12_11pio"]
+[ext_resource type="Texture2D" uid="uid://csj5rcfrn53p5" path="res://Assets/Train/MikyInspector/Basement_Singles_48x48_77.png" id="12_yardy"]
+[ext_resource type="Texture2D" uid="uid://vs03eo8iupbq" path="res://Assets/Train/MikyInspector/ME_Singles_Subway_and_Train_Station_48x48_Interior_Train_Green_Middle.png" id="13_yardy"]
+[ext_resource type="Texture2D" uid="uid://mtwt0itrkqm1" path="res://Assets/Train/MikyInspector/ME_Singles_Subway_and_Train_Station_48x48_Coffee_Machine_Front.png" id="14_2l8gl"]
+[ext_resource type="Script" uid="uid://bb4ykrd8c6gh2" path="res://Scripts/MikyInspector/customer.gd" id="14_oe8pk"]
+[ext_resource type="Texture2D" uid="uid://ck5c2loqubvvm" path="res://Assets/Train/MikyInspector/ME_Singles_Subway_and_Train_Station_48x48_Three_Seats_Black_Bench_Frontal_2.png" id="15_oe8pk"]
+[ext_resource type="Texture2D" uid="uid://bwyy0savaxp6u" path="res://Assets/Train/MikyInspector/ME_Singles_Subway_and_Train_Station_48x48_Three_Seats_Black_Bench_Frontal_1.png" id="16_5g6qq"]
+[ext_resource type="Texture2D" uid="uid://l5lnn5qpdl1l" path="res://Assets/Train/MikyInspector/ME_Singles_Subway_and_Train_Station_48x48_Bottle_2.png" id="17_y022u"]
+[ext_resource type="Texture2D" uid="uid://djdci02wwh0is" path="res://Assets/Train/MikyInspector/ME_Singles_Subway_and_Train_Station_48x48_Green_Trolley_2.png" id="18_r1ttx"]
+[ext_resource type="Texture2D" uid="uid://va2bvsigrpaa" path="res://Assets/Train/MikyInspector/ME_Singles_Subway_and_Train_Station_48x48_Red_Folded_Blanket.png" id="20_birq0"]
+[ext_resource type="Texture2D" uid="uid://dmbu5fscgo4tp" path="res://Assets/Train/MikyInspector/ME_Singles_Subway_and_Train_Station_16x16_Black_Red_Writing_Graffiti.png" id="22_6i1ih"]
+[ext_resource type="Texture2D" uid="uid://bwp8mv3fcmq6" path="res://Assets/Train/MikyInspector/ME_Singles_Subway_and_Train_Station_16x16_Black_Wolf_Dirty_Graffiti_1.png" id="23_1ym8q"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_daq3x"]
+size = Vector2(587.978, 606.159)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cnt6b"]
+texture = ExtResource("8_6i1ih")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hgnxg"]
+texture = ExtResource("9_1ym8q")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lvayt"]
+texture = ExtResource("10_hg765")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ia3lo"]
+texture = ExtResource("11_u1hv0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_afv3q"]
+texture = ExtResource("8_6i1ih")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d8c42"]
+size = Vector2(198.5, 187.25)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1ym8q"]
+texture = ExtResource("10_wa1x5")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hg765"]
+texture = ExtResource("11_b5f4a")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u1hv0"]
+texture = ExtResource("12_11pio")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d5i6t"]
+texture = ExtResource("11_b5f4a")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_krjlw"]
+texture = ExtResource("10_wa1x5")
+
+[node name="MikyGame" type="Node2D"]
+script = ExtResource("1_y01m2")
+
+[node name="Customer" type="Node2D" parent="."]
+z_index = 1
+script = ExtResource("14_oe8pk")
+
+[node name="DateTime" type="Node2D" parent="."]
+position = Vector2(1447, 837)
+script = ExtResource("2_7kvcr")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="DateTime"]
+z_index = -1
+offset_left = -12.0
+offset_top = 28.0
+offset_right = 154.0
+offset_bottom = 68.0
+theme_override_fonts/normal_font = ExtResource("3_lo2t3")
+theme_override_font_sizes/normal_font_size = 35
+text = "00/00/00"
+
+[node name="WorkScreen" type="Node2D" parent="."]
+
+[node name="CardScanner" type="Area2D" parent="WorkScreen"]
+z_index = 1
+position = Vector2(116, 609)
+scale = Vector2(0.42299938, 0.744)
+script = ExtResource("4_snny7")
+
+[node name="MikyScannerGadget" type="Sprite2D" parent="WorkScreen/CardScanner"]
+position = Vector2(85.80865, 29.761961)
+scale = Vector2(26.534653, 15.625002)
+texture = ExtResource("6_7kvcr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorkScreen/CardScanner"]
+position = Vector2(86.8398, 78.2398)
+shape = SubResource("RectangleShape2D_daq3x")
+
+[node name="Screen" type="RichTextLabel" parent="WorkScreen/CardScanner"]
+texture_filter = 1
+texture_repeat = 1
+offset_left = -94.0764
+offset_top = -135.833
+offset_right = 249.924
+offset_bottom = 25.167
+theme_override_font_sizes/normal_font_size = 38
+text = "Hold card under device to scan"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="FineButton" type="Button" parent="WorkScreen/CardScanner"]
+offset_left = -21.71
+offset_top = 31.042725
+offset_right = 172.29001
+offset_bottom = 67.042725
+theme_override_font_sizes/font_size = 28
+disabled = true
+text = "Fine"
+icon_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="CardHolder" type="Node2D" parent="WorkScreen"]
+position = Vector2(1092, 7)
+script = ExtResource("6_2l8gl")
+
+[node name="AskButton" type="Button" parent="WorkScreen"]
+offset_left = 1288.0
+offset_top = 757.0
+offset_right = 1578.0
+offset_bottom = 860.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_cnt6b")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_hgnxg")
+theme_override_styles/hover = SubResource("StyleBoxTexture_lvayt")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_ia3lo")
+theme_override_styles/focus = SubResource("StyleBoxTexture_afv3q")
+
+[node name="ReturnArea" type="Area2D" parent="."]
+visible = false
+z_index = -1
+position = Vector2(-116, -75)
+monitoring = false
+script = ExtResource("7_bt7k4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ReturnArea"]
+position = Vector2(818, 558)
+shape = SubResource("RectangleShape2D_d8c42")
+
+[node name="Score" type="Node2D" parent="."]
+script = ExtResource("8_oe8pk")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Score"]
+offset_left = 316.0
+offset_top = 12.0
+offset_right = 558.0
+offset_bottom = 52.0
+theme_override_fonts/normal_font = ExtResource("3_lo2t3")
+theme_override_font_sizes/normal_font_size = 36
+text = "Score:"
+
+[node name="NextCustomer" type="Button" parent="."]
+z_index = 1
+offset_left = 1378.0
+offset_top = 654.0
+offset_right = 1578.0
+offset_bottom = 749.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_1ym8q")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_hg765")
+theme_override_styles/hover = SubResource("StyleBoxTexture_u1hv0")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_d5i6t")
+theme_override_styles/focus = SubResource("StyleBoxTexture_krjlw")
+
+[node name="Timer" type="Node2D" parent="."]
+script = ExtResource("9_5g6qq")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Timer"]
+offset_left = 9.0
+offset_top = 12.0
+offset_right = 317.0
+offset_bottom = 76.0
+theme_override_fonts/normal_font = ExtResource("3_lo2t3")
+theme_override_font_sizes/normal_font_size = 36
+text = "Time left: 0:00"
+
+[node name="Table" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(252, 826.82874)
+scale = Vector2(13.702475, 4.1379485)
+texture = ExtResource("11_snny7")
+
+[node name="right" type="Sprite2D" parent="Table"]
+z_index = -1
+position = Vector2(79.98556, 0.0027160645)
+scale = Vector2(0.9999653, 1.0000428)
+texture = ExtResource("12_yardy")
+
+[node name="Train" type="Sprite2D" parent="."]
+z_index = -6
+position = Vector2(675, 393.99997)
+scale = Vector2(3.923, 4.756)
+texture = ExtResource("13_yardy")
+
+[node name="Vending Machine" type="Sprite2D" parent="Train"]
+position = Vector2(-154.9157, -40.563408)
+scale = Vector2(1.3938981, 0.7648519)
+texture = ExtResource("14_2l8gl")
+
+[node name="grafitti" type="Sprite2D" parent="Train"]
+position = Vector2(-46.13816, -35.323795)
+scale = Vector2(1.6337941, 1.221051)
+texture = ExtResource("22_6i1ih")
+
+[node name="i got that dog in me" type="Sprite2D" parent="Train"]
+position = Vector2(92.27631, -54.247246)
+rotation = 0.18086562
+scale = Vector2(1.3400625, 1.1986065)
+skew = 0.081700325
+texture = ExtResource("23_1ym8q")
+
+[node name="Baggage" type="Sprite2D" parent="Train"]
+position = Vector2(55.202927, -15.112086)
+scale = Vector2(1.01, 0.834)
+texture = ExtResource("18_r1ttx")
+
+[node name="bench1" type="Sprite2D" parent="Train"]
+position = Vector2(130.9609, -0.4870758)
+scale = Vector2(0.7840608, 0.64672935)
+texture = ExtResource("16_5g6qq")
+
+[node name="bench2" type="Sprite2D" parent="Train"]
+position = Vector2(-35.752735, -0.67701155)
+scale = Vector2(0.775, 0.64)
+texture = ExtResource("15_oe8pk")
+
+[node name="bottle" type="Sprite2D" parent="Train"]
+position = Vector2(-108.080536, -8.200167)
+scale = Vector2(0.44999996, 0.372)
+texture = ExtResource("17_y022u")
+
+[node name="bottle" type="Sprite2D" parent="Train/bottle"]
+position = Vector2(27.120403, 10.211567)
+rotation = 1.5707964
+texture = ExtResource("17_y022u")
+
+[node name="blanket" type="Sprite2D" parent="Train"]
+position = Vector2(94.80892, -8.654289)
+scale = Vector2(0.55839854, 0.46059287)
+texture = ExtResource("20_birq0")
+
+[connection signal="area_entered" from="WorkScreen/CardScanner" to="WorkScreen/CardScanner" method="_on_area_entered"]
+[connection signal="area_exited" from="WorkScreen/CardScanner" to="WorkScreen/CardScanner" method="_on_area_exited"]
+[connection signal="pressed" from="WorkScreen/CardScanner/FineButton" to="." method="_on_fine_button_pressed"]
+[connection signal="pressed" from="WorkScreen/AskButton" to="WorkScreen/CardScanner" method="_on_ask_button_pressed"]
+[connection signal="area_entered" from="ReturnArea" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="ReturnArea" to="." method="_on_return_area_area_exited"]
+[connection signal="pressed" from="NextCustomer" to="." method="_on_next_customer_pressed"]
+[connection signal="pressed" from="NextCustomer" to="Customer" method="_on_next_customer_pressed"]
+[connection signal="pressed" from="NextCustomer" to="Timer" method="_on_next_customer_pressed"]
+[connection signal="game_end" from="Timer" to="." method="_on_timer_game_end"]

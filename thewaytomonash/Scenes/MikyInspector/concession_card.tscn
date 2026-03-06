@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://bwjbg6kbr5eyv"]
+
+[ext_resource type="Script" uid="uid://1mighcfb8u2e" path="res://Scripts/MikyInspector/concession_card.gd" id="1_cmo0t"]
+[ext_resource type="Texture2D" uid="uid://d4b85fcj4v8wl" path="res://Assets/Train/MikyInspector/concession.png" id="2_10utw"]
+[ext_resource type="FontFile" uid="uid://qbwlx2hvqbf7" path="res://Assets/Fonts/Minecraft.ttf" id="3_d28x8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mwepa"]
+size = Vector2(216.122, 141.961)
+
+[node name="ConcessionCard" type="Area2D"]
+position = Vector2(-426, 617)
+scale = Vector2(1.80916, 1.08666)
+script = ExtResource("1_cmo0t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(18.5169, -4.48029)
+shape = SubResource("RectangleShape2D_mwepa")
+
+[node name="Concession" type="Sprite2D" parent="."]
+position = Vector2(21.004223, 3.681035)
+scale = Vector2(4.721344, 5.2761087)
+texture = ExtResource("2_10utw")
+
+[node name="expiry" type="RichTextLabel" parent="."]
+offset_left = 1.1054814
+offset_top = 48.773296
+offset_right = 119.392426
+offset_bottom = 65.01256
+theme_override_fonts/normal_font = ExtResource("3_d28x8")
+text = "EXP:"

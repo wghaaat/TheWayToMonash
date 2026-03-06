@@ -1,0 +1,12 @@
+set {RandomEvent} = range(0,2).pick_random()
+Me: Hmm? Why is there a speed checkpoint ahead?  \
+Should I slow down?
+- Slow down and play it safe.
+	You slow down and pass safely.
+- Ignore it and keep driving fast.
+	if {RandomEvent} <= 1.0:
+		You were caught speeding! A fine arrives in your email(-10$).
+		do Global.change_money(-10)
+	elif {RandomEvent} > 1.0:
+		You rush past safely and save some time(+60sec)!
+		do Global.change_time("60")

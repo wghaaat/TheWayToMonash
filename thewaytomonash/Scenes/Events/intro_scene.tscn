@@ -1,0 +1,41 @@
+[gd_scene load_steps=5 format=3 uid="uid://1i7jqq1y3c64"]
+
+[ext_resource type="Script" uid="uid://d4rvuehndmyc" path="res://Scripts/Menus/intro_scene.gd" id="1_0jv4v"]
+[ext_resource type="PackedScene" uid="uid://cr3jsobdxjydr" path="res://Scenes/Opening/player.tscn" id="2_0ecpl"]
+[ext_resource type="PackedScene" uid="uid://ndko5erkvbj8" path="res://Scenes/Opening/my_room.tscn" id="4_pgppe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rl7h5"]
+size = Vector2(22.75, 113)
+
+[node name="IntroScene" type="Node2D"]
+script = ExtResource("1_0jv4v")
+
+[node name="Player" parent="." instance=ExtResource("2_0ecpl")]
+z_index = 0
+position = Vector2(815, 316)
+scale = Vector2(4, 4)
+
+[node name="Room" parent="." instance=ExtResource("4_pgppe")]
+z_index = -1
+position = Vector2(265, 225)
+scale = Vector2(7, 7)
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 255
+collision_mask = 255
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(1138.375, 506)
+shape = SubResource("RectangleShape2D_rl7h5")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+modulate = Color(1, 1, 1, 0)
+offset_left = 8.0
+offset_right = 1607.0
+offset_bottom = 901.0
+color = Color(0, 0, 0, 1)
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

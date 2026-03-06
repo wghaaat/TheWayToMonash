@@ -1,0 +1,46 @@
+[gd_scene load_steps=3 format=3 uid="uid://b4x3r86ritbxo"]
+
+[ext_resource type="Script" uid="uid://wo5smwihha8r" path="res://Scripts/Menus/you_failed!.gd" id="1_27178"]
+[ext_resource type="FontFile" uid="uid://qbwlx2hvqbf7" path="res://Assets/Fonts/Minecraft.ttf" id="2_3pvpw"]
+
+[node name="EndingScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_27178")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 0
+offset_right = 1600.0
+offset_bottom = 896.0
+
+[node name="StatsLabel" type="RichTextLabel" parent="Panel"]
+layout_mode = 0
+offset_left = 384.0
+offset_top = 248.0
+offset_right = 1152.0
+offset_bottom = 640.0
+theme_override_fonts/normal_font = ExtResource("2_3pvpw")
+theme_override_font_sizes/normal_font_size = 50
+text = "Journey Complete!
+
+Time: %d         
+money: %d      
+Co2: %d           
+Final Score: %d"
+horizontal_alignment = 1
+
+[node name="RestartBtn" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 639.0
+offset_top = 640.0
+offset_right = 767.0
+offset_bottom = 704.0
+text = "Restart"
+
+[node name="BackBtn" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 767.0
+offset_top = 640.0
+offset_right = 895.0
+offset_bottom = 704.0
+text = "Back to Menu"

@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://fv8qmuy1clpb"]
+
+[ext_resource type="PackedScene" uid="uid://bdyuny4xfekje" path="res://Scenes/Train/CarriageCrawl/player.tscn" id="1_ro2ev"]
+
+[node name="PlayerCam" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_ro2ev")]
+light_mask = 2
+visibility_layer = 2

@@ -1,0 +1,220 @@
+[gd_scene load_steps=20 format=3 uid="uid://bppyveqyopkoy"]
+
+[ext_resource type="Script" uid="uid://calwevupjhgul" path="res://Scripts/Menus/parallax_background.gd" id="1_myoem"]
+[ext_resource type="Script" uid="uid://nckr6j0r0abr" path="res://Scripts/Menus/character_select.gd" id="1_y1lku"]
+[ext_resource type="Texture2D" uid="uid://bffd7najngbgj" path="res://Characters/nb1/nb1static.png" id="2_urnt6"]
+[ext_resource type="Shader" uid="uid://cedf1f0tq5ygv" path="res://Scenes/Menus/main_menu.gdshader" id="2_y1lku"]
+[ext_resource type="Texture2D" uid="uid://df2jxlf47bcg" path="res://Characters/woman1/woman1static.png" id="3_2m6tg"]
+[ext_resource type="Texture2D" uid="uid://dtnucau8210wp" path="res://Assets/Menus/row-1-column-1.png" id="3_ut0o1"]
+[ext_resource type="Texture2D" uid="uid://diwbn6t13u58h" path="res://Assets/Menus/row-1-column-2.png" id="4_riceq"]
+[ext_resource type="Texture2D" uid="uid://wjgnp8w105aw" path="res://Assets/Menus/row-1-column-3.png" id="5_urnt6"]
+[ext_resource type="Texture2D" uid="uid://b4ku3ljyuvfv7" path="res://Assets/Menus/row-1-column-4.png" id="6_2m6tg"]
+[ext_resource type="Texture2D" uid="uid://cup3j08c7ihah" path="res://Assets/Menus/row-1-column-5.png" id="7_ffcec"]
+[ext_resource type="Texture2D" uid="uid://dsggc1plomt2r" path="res://Characters/man1/man1.png" id="9_ut0o1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_84j2g"]
+bg_color = Color(0.67069, 0.67069, 0.67069, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 5
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_agioe"]
+bg_color = Color(0.458405, 0.458405, 0.458405, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 5
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_olry2"]
+bg_color = Color(0.903598, 0.903598, 0.903598, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 5
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_38m1f"]
+shader = ExtResource("2_y1lku")
+shader_parameter/uv_scale = Vector2(1.2, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t02fg"]
+shader = ExtResource("2_y1lku")
+shader_parameter/uv_scale = Vector2(1.2, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r4ty3"]
+shader = ExtResource("2_y1lku")
+shader_parameter/uv_scale = Vector2(1.2, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ol1e3"]
+shader = ExtResource("2_y1lku")
+shader_parameter/uv_scale = Vector2(1.2, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xe1o4"]
+shader = ExtResource("2_y1lku")
+shader_parameter/uv_scale = Vector2(1.2, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
+
+[node name="Panel" type="Panel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_y1lku")
+
+[node name="Char3" type="Button" parent="."]
+layout_mode = 0
+offset_left = 998.5
+offset_top = 280.0
+offset_right = 1352.5
+offset_bottom = 721.0
+size_flags_vertical = 3
+focus_neighbor_top = NodePath("../ExitBtn")
+theme_override_colors/font_color = Color(0.47788, 0.47788, 0.47788, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 41
+theme_override_styles/normal = SubResource("StyleBoxFlat_84j2g")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_agioe")
+theme_override_styles/hover = SubResource("StyleBoxFlat_olry2")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_agioe")
+theme_override_styles/focus = SubResource("StyleBoxFlat_olry2")
+
+[node name="Nb1" type="Sprite2D" parent="Char3"]
+position = Vector2(176.5, 198.00003)
+scale = Vector2(11.5599985, 11.5599985)
+texture = ExtResource("2_urnt6")
+
+[node name="Char2" type="Button" parent="."]
+layout_mode = 0
+offset_left = 622.5
+offset_top = 280.0
+offset_right = 976.5
+offset_bottom = 721.0
+size_flags_vertical = 3
+focus_neighbor_top = NodePath("../ExitBtn")
+theme_override_colors/font_color = Color(0.47788, 0.47788, 0.47788, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 41
+theme_override_styles/normal = SubResource("StyleBoxFlat_84j2g")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_agioe")
+theme_override_styles/hover = SubResource("StyleBoxFlat_olry2")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_agioe")
+theme_override_styles/focus = SubResource("StyleBoxFlat_olry2")
+
+[node name="Woman1" type="Sprite2D" parent="Char2"]
+position = Vector2(176.5, 199.00003)
+scale = Vector2(11.5599985, 11.5599985)
+texture = ExtResource("3_2m6tg")
+
+[node name="Char1" type="Button" parent="."]
+layout_mode = 0
+offset_left = 245.5
+offset_top = 278.0
+offset_right = 599.5
+offset_bottom = 719.0
+size_flags_vertical = 3
+focus_neighbor_top = NodePath("../ExitBtn")
+theme_override_colors/font_color = Color(0.47788, 0.47788, 0.47788, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 41
+theme_override_styles/normal = SubResource("StyleBoxFlat_84j2g")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_agioe")
+theme_override_styles/hover = SubResource("StyleBoxFlat_olry2")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_agioe")
+theme_override_styles/focus = SubResource("StyleBoxFlat_olry2")
+
+[node name="Man1" type="Sprite2D" parent="Char1"]
+position = Vector2(176.5, 170.00003)
+scale = Vector2(11.5599985, 11.5599985)
+texture = ExtResource("9_ut0o1")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -352.0
+offset_top = 128.0
+offset_right = 381.0
+offset_bottom = 219.0
+grow_horizontal = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 6
+theme_override_font_sizes/font_size = 66
+text = "Choose Your Character"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+script = ExtResource("1_myoem")
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_38m1f")
+scale = Vector2(5, 5)
+texture = ExtResource("3_ut0o1")
+centered = false
+region_rect = Rect2(-7.5, -10.5, 334.5, 199.75)
+
+[node name="ParallaxLayer2" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(5, 5)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer2"]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_t02fg")
+scale = Vector2(4.99679, 4.99375)
+texture = ExtResource("4_riceq")
+centered = false
+
+[node name="ParallaxLayer3" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.3, 0.3)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer3"]
+material = SubResource("ShaderMaterial_r4ty3")
+scale = Vector2(4.99679, 4.99375)
+texture = ExtResource("5_urnt6")
+centered = false
+
+[node name="ParallaxLayer4" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.2, 0.2)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer4"]
+material = SubResource("ShaderMaterial_ol1e3")
+scale = Vector2(4.99679, 4.99375)
+texture = ExtResource("6_2m6tg")
+centered = false
+
+[node name="ParallaxLayer5" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.1, 0.1)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer5"]
+material = SubResource("ShaderMaterial_xe1o4")
+scale = Vector2(4.99679, 4.99375)
+texture = ExtResource("7_ffcec")
+centered = false
+
+[connection signal="pressed" from="Char3" to="." method="_on_char_3_pressed"]
+[connection signal="pressed" from="Char2" to="." method="_on_char_2_pressed"]
+[connection signal="pressed" from="Char1" to="." method="_on_char_1_pressed"]

@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3 uid="uid://b26gkqlvj5dnr"]
+
+[ext_resource type="Script" uid="uid://cc34aiqt5f6mf" path="res://Scripts/CarriageCrawl/interaction_manager.gd" id="1_mdebn"]
+
+[node name="InteractionManager" type="Node2D"]
+script = ExtResource("1_mdebn")
+
+[node name="Label" type="Label" parent="."]
+z_index = 5
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -44.0
+offset_right = 44.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "[ENTER] SIT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="test" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0

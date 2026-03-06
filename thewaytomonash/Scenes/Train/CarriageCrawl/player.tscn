@@ -1,0 +1,90 @@
+[gd_scene load_steps=4 format=3 uid="uid://bdyuny4xfekje"]
+
+[ext_resource type="Script" uid="uid://cp5qdric4qlsq" path="res://Scripts/CarriageCrawl/player.gd" id="1_pnc5n"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pnc5n"]
+radius = 4.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pnc5n"]
+size = Vector2(8, 8)
+
+[node name="Player" type="CharacterBody2D"]
+z_index = 1
+collision_layer = 4
+collision_mask = 2
+motion_mode = 1
+script = ExtResource("1_pnc5n")
+
+[node name="TimerArrival" type="Timer" parent="."]
+wait_time = 120.0
+one_shot = true
+
+[node name="PlayerCollision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+shape = SubResource("CircleShape2D_pnc5n")
+
+[node name="InteractionArea1" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea1"]
+position = Vector2(0, 4)
+scale = Vector2(0.9, 0.9)
+shape = SubResource("RectangleShape2D_pnc5n")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="InteractionArea1"]
+visible = false
+position = Vector2(-4, 0)
+polygon = PackedVector2Array(0, -16, 8, -16, 8, -8, 16, -8, 16, 0, 8, 0, 8, 8, 0, 8, 0, 0, -8, 0, -8, -8, 0, -8)
+
+[node name="RotationNode" type="Node2D" parent="."]
+
+[node name="Position" type="Node" parent="."]
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Position"]
+remote_path = NodePath("../../Camera2D")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Control" type="Control" parent="Camera2D"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="UntilShake" type="Label" parent="Camera2D/Control"]
+layout_mode = 1
+offset_left = -128.0
+offset_top = 32.0
+offset_right = -88.0
+offset_bottom = 55.0
+vertical_alignment = 1
+
+[node name="Money" type="Label" parent="Camera2D/Control"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -128.0
+offset_top = -80.0
+offset_right = -8.0
+offset_bottom = -24.0
+grow_vertical = 0
+vertical_alignment = 1
+
+[node name="ArrivalTime" type="Label" parent="Camera2D/Control"]
+layout_mode = 1
+offset_left = -128.0
+offset_top = -96.0
+offset_right = -88.0
+offset_bottom = -73.0
+vertical_alignment = 1
+
+[node name="TimerShake" type="Timer" parent="."]
+wait_time = 5.0
+autostart = true
+
+[connection signal="timeout" from="TimerArrival" to="." method="_on_timer_arrival_timeout"]
+[connection signal="timeout" from="TimerShake" to="." method="_on_timer_shake_timeout"]

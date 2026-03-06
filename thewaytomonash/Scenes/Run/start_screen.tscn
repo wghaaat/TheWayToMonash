@@ -1,0 +1,58 @@
+[gd_scene load_steps=3 format=3 uid="uid://cjt3btnpu18mu"]
+
+[ext_resource type="Script" uid="uid://dbmhcji3dfak" path="res://Scripts/Run/start_screen.gd" id="1_1ave3"]
+[ext_resource type="FontFile" uid="uid://qbwlx2hvqbf7" path="res://Assets/Fonts/Minecraft.ttf" id="2_vrj5o"]
+
+[node name="StartScreen" type="Node2D"]
+script = ExtResource("1_1ave3")
+
+[node name="StartGameButton" type="Button" parent="."]
+offset_left = 692.0
+offset_top = 462.0
+offset_right = 859.0
+offset_bottom = 526.0
+text = "Start Game"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="StartGameButton"]
+layout_mode = 0
+offset_left = -449.0
+offset_top = -310.0
+offset_right = 583.0
+offset_bottom = -32.0
+theme_override_fonts/normal_font = ExtResource("2_vrj5o")
+theme_override_font_sizes/normal_font_size = 100
+text = "RUN"
+horizontal_alignment = 1
+
+[node name="TutorialButton" type="Button" parent="."]
+offset_left = 691.0
+offset_top = 536.0
+offset_right = 858.0
+offset_bottom = 600.0
+text = "Tutorial"
+
+[node name="BackButton" type="Button" parent="."]
+visible = false
+offset_left = 691.0
+offset_top = 717.0
+offset_right = 858.0
+offset_bottom = 781.0
+text = "Back"
+
+[node name="Tutorial" type="RichTextLabel" parent="."]
+visible = false
+offset_left = 200.0
+offset_top = 161.0
+offset_right = 1503.0
+offset_bottom = 694.0
+theme_override_fonts/normal_font = ExtResource("2_vrj5o")
+theme_override_font_sizes/normal_font_size = 40
+text = "Use WASD or arrow keys to move.
+Dodge the obstacles in the way.
+Getting hit loses 5 seconds.
+Travel right and make it to the end before time runs out.
+"
+
+[connection signal="pressed" from="StartGameButton" to="." method="_on_start_game_button_pressed"]
+[connection signal="pressed" from="TutorialButton" to="." method="_on_tutorial_button_pressed"]
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

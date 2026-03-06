@@ -1,0 +1,165 @@
+[gd_scene load_steps=20 format=3 uid="uid://ci87cg1q0meyl"]
+
+[ext_resource type="Script" uid="uid://blgglvvvl5q2e" path="res://Scenes/Train/CarriageCrawl/npc.gd" id="1_r0ilv"]
+[ext_resource type="Texture2D" uid="uid://b8uoiguc6ikxk" path="res://Assets/Train/CarriageCrawl/NPC.png" id="2_r0ilv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r0ilv"]
+radius = 6.08276
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h16n5"]
+atlas = ExtResource("2_r0ilv")
+region = Rect2(0, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f3gpw"]
+atlas = ExtResource("2_r0ilv")
+region = Rect2(32, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ile46"]
+atlas = ExtResource("2_r0ilv")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8xlyi"]
+atlas = ExtResource("2_r0ilv")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mcjtu"]
+atlas = ExtResource("2_r0ilv")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_74esj"]
+atlas = ExtResource("2_r0ilv")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r0ilv"]
+atlas = ExtResource("2_r0ilv")
+region = Rect2(512, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tbl0s"]
+atlas = ExtResource("2_r0ilv")
+region = Rect2(576, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6n2hm"]
+atlas = ExtResource("2_r0ilv")
+region = Rect2(544, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wch3n"]
+atlas = ExtResource("2_r0ilv")
+region = Rect2(64, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m2jo6"]
+atlas = ExtResource("2_r0ilv")
+region = Rect2(96, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_238ih"]
+atlas = ExtResource("2_r0ilv")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fdoqg"]
+atlas = ExtResource("2_r0ilv")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tlljq"]
+atlas = ExtResource("2_r0ilv")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1qsbw"]
+atlas = ExtResource("2_r0ilv")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fdoqg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h16n5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f3gpw")
+}],
+"loop": true,
+"name": &"idle_back",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ile46")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8xlyi")
+}],
+"loop": true,
+"name": &"idle_front",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mcjtu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_74esj")
+}],
+"loop": true,
+"name": &"idle_side",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r0ilv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tbl0s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6n2hm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tbl0s")
+}],
+"loop": true,
+"name": &"sit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wch3n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m2jo6")
+}],
+"loop": true,
+"name": &"walk_back",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_238ih")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fdoqg")
+}],
+"loop": true,
+"name": &"walk_front",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tlljq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1qsbw")
+}],
+"loop": true,
+"name": &"walk_side",
+"speed": 5.0
+}]
+
+[node name="NPC" type="CharacterBody2D"]
+script = ExtResource("1_r0ilv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(6, -6)
+shape = SubResource("CircleShape2D_r0ilv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(6, -8)
+sprite_frames = SubResource("SpriteFrames_fdoqg")
+animation = &"idle_back"

@@ -1,0 +1,6 @@
+join Friend center [animation="Slide In Right"]
+Friend: Oh hey, it's you!
+Friend: Need a ride? I'm headed the same way!
+- Join their carpool (+1 hour)
+	Me: It's so quick it's like I went back in time!
+	do Global.change_time(60)

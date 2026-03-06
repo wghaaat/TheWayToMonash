@@ -1,0 +1,15 @@
+Your myki ran out of credit!
+But there's no one at the gate...
+- Try to jump the gate (10% chance to succeed)
+	set {RandomEvent} = range(0,10).pick_random()
+	if {RandomEvent} < 1.0:
+		You jumped the gate without anyone noticing!
+		This is illegal! Next time you may not be so lucky...
+	else:
+		You were caught!
+		- Pay the fine (-20 dollars)
+			do Global.change_money(-20)
+			Me: Bummer! Next time, I'll be sure to top up my myki!
+- Refill your myki (-5 dollars)
+	Myki refilled!
+	do Global.change_money(-5)

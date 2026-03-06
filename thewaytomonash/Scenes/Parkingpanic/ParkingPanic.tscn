@@ -1,0 +1,49 @@
+[gd_scene load_steps=7 format=3 uid="uid://ubvpxcko32bl"]
+
+[ext_resource type="Script" uid="uid://d0tlf0ua5l6f1" path="res://Scripts/Parkingpanic/parking_panic.gd" id="1_iy0mm"]
+[ext_resource type="Script" uid="uid://bknv46n1spjlg" path="res://Scripts/Parkingpanic/borad.gd" id="1_xan1c"]
+[ext_resource type="Texture2D" uid="uid://cl1agpcdqnvuu" path="res://Assets/Parkingpanic/car_normal.png" id="2_xn32n"]
+[ext_resource type="Texture2D" uid="uid://di5jqw6d708lc" path="res://Assets/Parkingpanic/target.png" id="3_7h0h2"]
+[ext_resource type="Texture2D" uid="uid://ve3c5tamybfl" path="res://Assets/Parkingpanic/trunk.png" id="4_27dvb"]
+[ext_resource type="Script" uid="uid://drwrpepieyvxv" path="res://Scripts/Parkingpanic/cars.gd" id="4_u1qkj"]
+
+[node name="ParkingPanic" type="Node2D"]
+script = ExtResource("1_iy0mm")
+
+[node name="board" type="Node2D" parent="."]
+script = ExtResource("1_xan1c")
+tex_car = ExtResource("2_xn32n")
+tex_target = ExtResource("3_7h0h2")
+tex_trunk = ExtResource("4_27dvb")
+
+[node name="Cars" type="Node2D" parent="board"]
+script = ExtResource("4_u1qkj")
+
+[node name="Sprite2D" type="Node2D" parent="board/Cars"]
+
+[node name="CarNormal" type="Sprite2D" parent="board/Cars/Sprite2D"]
+position = Vector2(1376.0001, 623)
+scale = Vector2(0.201172, 0.23291)
+texture = ExtResource("2_xn32n")
+
+[node name="Target" type="Sprite2D" parent="board/Cars/Sprite2D"]
+position = Vector2(1344.0001, 527)
+scale = Vector2(0.304688, 0.21875)
+texture = ExtResource("3_7h0h2")
+
+[node name="UI" type="Node2D" parent="."]
+
+[node name="MoveLabel" type="Label" parent="UI"]
+offset_right = 194.0
+offset_bottom = 71.0
+
+[node name="ColorRect" type="ColorRect" parent="."]
+z_index = -12
+z_as_relative = false
+offset_left = -112.99988
+offset_top = -70.00006
+offset_right = 6195.0913
+offset_bottom = 4789.429
+mouse_filter = 2
+mouse_force_pass_scroll_events = false
+color = Color(0.48178947, 0.48178947, 0.48178947, 1)

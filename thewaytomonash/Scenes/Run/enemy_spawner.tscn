@@ -1,0 +1,50 @@
+[gd_scene load_steps=3 format=3 uid="uid://doxt4altoqk7q"]
+
+[ext_resource type="Script" uid="uid://brq4cigvh2deq" path="res://Scripts/Run/enemy_spawner.gd" id="1_ewhtn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ewhtn"]
+size = Vector2(3903, 890)
+
+[node name="EnemySpawner" type="Node2D"]
+script = ExtResource("1_ewhtn")
+
+[node name="Marker2D2" type="Marker2D" parent="."]
+position = Vector2(1259.3794, 23.041016)
+
+[node name="Marker2D3" type="Marker2D" parent="."]
+position = Vector2(1259.3794, -142.01535)
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[node name="Marker2D4" type="Marker2D" parent="."]
+position = Vector2(1270.0974, -302.78455)
+
+[node name="Marker2D5" type="Marker2D" parent="."]
+position = Vector2(874.0672, -297.87463)
+
+[node name="Marker2D7" type="Marker2D" parent="."]
+position = Vector2(867.10266, -154.87689)
+
+[node name="SpawnArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnArea"]
+position = Vector2(2394.5, 24)
+shape = SubResource("RectangleShape2D_ewhtn")
+
+[node name="Marker2D6" type="Marker2D" parent="."]
+position = Vector2(883, 160)
+
+[node name="Marker2D8" type="Marker2D" parent="."]
+position = Vector2(1274, 154)
+
+[node name="Marker2D9" type="Marker2D" parent="."]
+position = Vector2(1270, 360)
+
+[node name="Marker2D10" type="Marker2D" parent="."]
+position = Vector2(887, 347)
+
+[node name="Marker2D11" type="Marker2D" parent="."]
+position = Vector2(875.677, 8.035889)
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

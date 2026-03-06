@@ -1,0 +1,21 @@
+- See Intro (Recommended for first playthrough)
+	Me: ...
+	Me: More work...
+	Me: Plus, I have that FIT3162 presentation to make...
+	Me: Whatever. I have time. Let's just check the Ed forums.
+	[background arg="edblank.png" fade="0.0"]
+	Me: Nothing interesting yet.
+	Me: Oh right, I've got that ENV3172 assignment I haven't started yet.
+	Me: I've been putting it off a little, I heard it's a WAM Booster anyway.
+	[background arg="res://Assets/Opening/edclean.png" fade="0.0"]
+	Me: Let's see here...
+	[sound path="res://Assets/Opening/dun.mp3" volume="0.0"]
+	Me: A practical?!
+	[sound path="res://Assets/Opening/dan.mp3" volume="0.0"]
+	Me: Worth 80%?!?!
+	[sound path="res://Assets/Opening/dunnnn.mp3" volume="0.0"]
+	Me: Due tomorrow?!?!?!
+	Me: Crap! I've gotta start it right now!
+	[signal arg="done"]
+- Skip Intro
+	[signal arg="done"]

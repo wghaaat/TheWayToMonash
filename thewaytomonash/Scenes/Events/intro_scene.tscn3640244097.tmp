@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://1i7jqq1y3c64"]
+
+[ext_resource type="Script" uid="uid://d4rvuehndmyc" path="res://Scripts/intro_scene.gd" id="1_0jv4v"]
+[ext_resource type="PackedScene" uid="uid://cr3jsobdxjydr" path="res://Scenes/Opening/player.tscn" id="2_0ecpl"]
+[ext_resource type="PackedScene" uid="uid://ndko5erkvbj8" path="res://Scenes/Opening/my_room.tscn" id="4_pgppe"]
+
+[node name="IntroScene" type="Node2D"]
+script = ExtResource("1_0jv4v")
+
+[node name="Player" parent="." instance=ExtResource("2_0ecpl")]
+z_index = 0
+y_sort_enabled = true
+position = Vector2(815, 316)
+scale = Vector2(4, 4)
+
+[node name="Room" parent="." instance=ExtResource("4_pgppe")]
+z_index = -1
+position = Vector2(265, 225)
+scale = Vector2(7, 7)

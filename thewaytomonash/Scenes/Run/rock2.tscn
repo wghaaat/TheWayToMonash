@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://8du5vhmgy7ha"]
+
+[ext_resource type="Texture2D" uid="uid://cwykngdnt1iqr" path="res://Assets/Walk/Run/ME_Singles_Camping_16x16_Rock_8.png" id="1_bkflu"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pndpe"]
+radius = 33.0
+height = 66.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bjqi3"]
+radius = 37.0
+height = 74.0
+
+[node name="Rock" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-1, 0)
+scale = Vector2(5, 5)
+texture = ExtResource("1_bkflu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-5, 7)
+shape = SubResource("CapsuleShape2D_pndpe")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="Hitbox" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-4, 6)
+shape = SubResource("CapsuleShape2D_bjqi3")

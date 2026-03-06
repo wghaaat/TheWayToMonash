@@ -1,0 +1,10 @@
+- See Map Tutorial
+	Welcome to The Way To Monash!
+	In this game, we'll be working out the best way to get to Monash Campus
+	This is your map screen. The dots are your nodes.
+	A yellow dot is where you are, a black dot where you can go, and a purple dot places you can't get to just yet.
+	Click your way through to Monash Campus, taking note of your time, money, and Carbon Footprint in the top left.
+	Enjoy!
+	[signal arg="done"]
+- Skip Tutorial
+	[signal arg="done"]
